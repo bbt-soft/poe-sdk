@@ -27,6 +27,7 @@ Environment overrides:
 | `POE_SANDBOX_PUBLIC_BASE` | `http://127.0.0.1:8090` | `pay_url` prefix |
 | `POE_SANDBOX_TTL_MS` | `900000` | Payment TTL in milliseconds |
 | `POE_SANDBOX_REQUIRED_CONFIRMATIONS` | `6` | Returned confirmation count |
+| `POE_SANDBOX_BALANCE_RAW` | `10000000` | Mock `/v1/app/balance` balance in raw units (10000 = 1 PAR) |
 
 Supported SDK endpoints:
 
@@ -35,6 +36,8 @@ Supported SDK endpoints:
 - `GET /v1/app/pay/{id}` (`?wait=` is ignored; returns current state immediately)
 - `POST /v1/app/pay/{id}/finalize` (`confirmed → finalized` only)
 - `POST /v1/sandbox/pay/{id}/simulate` (`pending → confirmed`)
+- `GET /v1/checkout/{id}` (public checkout view)
+- `GET /v1/app/balance?user=` (mock balance)
 - `GET /pay/{id}` (simple checkout page placeholder)
 
 Limitations:

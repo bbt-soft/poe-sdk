@@ -101,6 +101,23 @@ function paymentView(p) {
   return view;
 }
 
+function checkoutView(p) {
+  const view = paymentView(p);
+  return {
+    pay_id: view.pay_id,
+    merchant: view.app_id,
+    item: view.item,
+    amount: view.amount,
+    currency: view.currency,
+    status: view.status,
+    payee: view.payee,
+    pay_url: view.pay_url,
+    deeplink: view.deeplink,
+    settle: view.settle,
+    expires_at: view.expires_at,
+  };
+}
+
 function newPayId() {
   return `pay_${randomBytes(8).toString('hex')}`;
 }
@@ -148,10 +165,39 @@ async function handle(req, res, url) {
     );
   }
 
+  if (req.method === 'GET' && path.startsWith('/v1/checkout/')) {
+    const payId = decodeURIComponent(path.slice('/v1/checkout/'.length));
+    const p = payments.get(payId);
+    if (!p) return json(res, 404, { error: 'payment not found', code: 'not_found' });
+    return json(res, 200, checkoutView(p));
+  }
+
   if (path.startsWith('/v1/app/') || path.startsWith('/v1/sandbox/')) {
     if (!authorized(req)) {
       return json(res, 401, { error: 'invalid API key', code: 'unauthorized' });
     }
+  }
+
+  if (req.method === 'GET' && path === '/v1/app/balance') {
+    const user = url.searchParams.get('user');
+    if (!user) return json(res, 400, { error: 'user is required', code: 'invalid_request' });
+    const account = Number(String(user).split('-')[0]);
+    if (!Number.isSafeInteger(account) || account <= 0) {
+      return json(res, 400, { error: 'invalid user account', code: 'invalid_request' });
+    }
+    const raw = Number(process.env.POE_SANDBOX_BALANCE_RAW || 10000000);
+    const balance = (raw / 10000).toFixed(4);
+    return json(res, 200, {
+      app_id: APP_ID,
+      user,
+      account,
+      source: 'l2',
+      par: balance,
+      par_raw: raw,
+      l1: { balance, balance_raw: raw },
+      l2: { balance, balance_raw: raw },
+      tokens: [],
+    });
   }
 
   if (req.method === 'POST' && path === '/v1/app/pay') {

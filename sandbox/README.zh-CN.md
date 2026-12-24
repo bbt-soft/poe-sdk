@@ -27,6 +27,7 @@ node sandbox/server.mjs
 | `POE_SANDBOX_PUBLIC_BASE` | `http://127.0.0.1:8090` | `pay_url` 前缀 |
 | `POE_SANDBOX_TTL_MS` | `900000` | 支付过期时间（毫秒） |
 | `POE_SANDBOX_REQUIRED_CONFIRMATIONS` | `6` | 返回的确认数 |
+| `POE_SANDBOX_BALANCE_RAW` | `10000000` | Mock `/v1/app/balance` 余额（原始单位，10000 = 1 PAR） |
 
 支持 SDK 常用端点：
 
@@ -35,6 +36,8 @@ node sandbox/server.mjs
 - `GET /v1/app/pay/{id}`（`?wait=` 直接忽略，立即返回当前状态）
 - `POST /v1/app/pay/{id}/finalize`（仅 `confirmed → finalized`）
 - `POST /v1/sandbox/pay/{id}/simulate`（`pending → confirmed`）
+- `GET /v1/checkout/{id}`（公开收银视图）
+- `GET /v1/app/balance?user=`（Mock 余额）
 - `GET /pay/{id}`（简单收银页占位）
 
 限制：
