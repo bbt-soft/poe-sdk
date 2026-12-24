@@ -152,6 +152,8 @@ UI 演示：[`app-examples/flutter/`](app-examples/flutter/)。
 - REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)**
 - English API reference: **[docs/API.md](docs/API.md)**
 - 本地 Mock 沙盒：**[sandbox/README.zh-CN.md](sandbox/README.zh-CN.md)**
+- AI coding 指南：**[AGENTS.md](AGENTS.md)**
+- LLM 索引：**[llms.txt](llms.txt)**
 - English README：**[README.md](README.md)**
 
 ---

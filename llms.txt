@@ -1,0 +1,51 @@
+# PoE Pay SDK
+
+> Official multi-language SDKs for the PoE App API: server-side Go, JavaScript, Java, and client-side Flutter/Dart. Create payments, poll payment status, explicitly finalize, simulate sandbox payments, and verify webhooks.
+
+Repository: https://github.com/bbt-soft/poe-sdk
+
+## Core Docs
+
+- [README](README.md): overview, quick start, SDKs, payment status, configuration
+- [中文 README](README.zh-CN.md): Chinese overview
+- [REST API Reference](docs/API.md): full App API endpoints, errors, `/bind`, L1/L2, sandbox
+- [中文 API 参考](docs/API.zh-CN.md): Chinese REST API reference
+- [AGENTS.md](AGENTS.md): instructions and guardrails for AI coding agents
+- [Sandbox](sandbox/README.md): zero-dependency local mock App API (`node sandbox/server.mjs`)
+- [App UI Examples](app-examples/README.md): Flutter, Unity, Cocos Creator, Godot, Android, iOS
+
+## SDKs
+
+### Server-side
+
+- [Go SDK](sdk/server/go/poeapi/poeapi.go): module `github.com/bbt-soft/poe-sdk/sdk/server/go`; test `cd sdk/server/go && go test ./...`
+- [JavaScript SDK](sdk/server/js/poe-api.mjs): zero-dependency ES module; test `cd sdk/server/js && npm test`
+- [Java SDK](sdk/server/java/README.md): Java 17+, zero dependencies; package `io.poe.sdk`; `SdkSmokeTest` or `mvn package`
+
+### Client-side
+
+- [Flutter/Dart SDK](sdk/client/flutter/README.md): package `poe_sdk`; test `cd sdk/client/flutter && flutter pub get && flutter test`
+
+## App UI Examples
+
+- [Flutter](app-examples/flutter/README.md)
+- [Unity](app-examples/unity/README.md)
+- [Cocos Creator](app-examples/cocos-creator/README.md)
+- [Godot](app-examples/godot/README.md)
+- [Android](app-examples/android/README.md)
+- [iOS](app-examples/ios/README.md)
+
+## Quick Commands
+
+- Start local mock sandbox: `node sandbox/server.mjs` (defaults to `http://127.0.0.1:8090`, API key `sk_test`, app_id `my_game`)
+- Production API origin: `https://api.poenetwork.io` (SDKs append `/v1/app/...`)
+- Payment status flow: `pending -> included -> confirmed -> finalized` (plus `expired` / `failed`)
+
+## Key Constraints for AI Agents
+
+- Keep merchant API keys on merchant servers only; never put them in client apps or examples for production.
+- `confirmed` is a confirmation policy state, not protocol-level BFT finality; `finalized` is an explicit merchant/API settlement state.
+- `sdk/server/*` are merchant/server-side SDKs; `sdk/client/flutter` is the client-side Flutter/Dart SDK; `app-examples/*` are app UI examples.
+- The local sandbox (`sandbox/server.mjs`) is an in-memory mock: no chain connection, no webhooks, no real funds.
+- This repository is standalone. Do not add references to parent/internal PoE repositories or files outside this repo.
+- Default documentation language is English; keep Chinese `.zh-CN.md` versions and language links in sync.

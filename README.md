@@ -152,6 +152,8 @@ UI demo: [`app-examples/flutter/`](app-examples/flutter/).
 - REST API reference: **[docs/API.md](docs/API.md)**
 - 中文 API 参考: **[docs/API.zh-CN.md](docs/API.zh-CN.md)**
 - Local mock sandbox: **[sandbox/README.md](sandbox/README.md)**
+- AI coding agent guide: **[AGENTS.md](AGENTS.md)**
+- LLM index: **[llms.txt](llms.txt)**
 - Chinese README: **[README.zh-CN.md](README.zh-CN.md)**
 
 ---
