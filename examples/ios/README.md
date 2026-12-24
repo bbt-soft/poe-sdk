@@ -1,11 +1,12 @@
-# iOS 原生示例（Swift）
+English | [简体中文](README.zh-CN.md)
 
-## 使用
+# iOS Example (Swift)
 
-1. Xcode 新建 **App**（Storyboard / UIKit）。
-2. 把 `ViewController.swift` 加入工程，并在 Storyboard 中把初始
-   ViewController 的 Class 设为 `ViewController`。
-3. `Info.plist` 允许本地 HTTP 沙盒：
+## Usage
+
+1. Create a new **App** in Xcode (Storyboard / UIKit).
+2. Add `ViewController.swift` to the project and set the initial ViewController's Class to `ViewController` in the Storyboard.
+3. Allow local HTTP sandbox traffic in `Info.plist`:
 
 ```xml
 <key>NSAppTransportSecurity</key>
@@ -15,11 +16,11 @@
 </dict>
 ```
 
-4. 启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`）；iOS 模拟器可用 `http://127.0.0.1:8090`。
-5. 运行 App：Create → Poll / Simulate → Open pay_url。
+4. Start the local mock sandbox (see [`../README.md`](../README.md) "Local Mock Sandbox": `node sandbox/server.mjs`); iOS simulator can use `http://127.0.0.1:8090`.
+5. Run the app: Create → Poll / Simulate → Open `pay_url`.
 
-## 说明
+## Notes
 
-- 纯 `URLSession` + `JSONSerialization`，无第三方依赖。
-- 真机联调改成局域网 IP，并把 ATS 例外限制在开发环境。
-- 示例把 sandbox API key 放在客户端；生产环境由游戏服务器创建支付。
+- Pure `URLSession` + `JSONSerialization`, no third-party dependencies.
+- For physical devices, use your LAN IP and limit ATS exceptions to development.
+- The example puts the sandbox API key in the client; in production, create payments on your game server.

@@ -1,24 +1,26 @@
-# Cocos Creator 示例
+English | [简体中文](README.zh-CN.md)
 
-适用 Cocos Creator 3.x（TypeScript）。
+# Cocos Creator Example
 
-## 文件
+Works with Cocos Creator 3.x (TypeScript).
 
-- `PoePayClient.ts`：不依赖引擎的 HTTP 客户端（可直接被其他 TS 项目复用）。
-- `PaymentDemo.ts`：Cocos 组件，绑定 EditBox/Label 后调用 create/poll/simulate。
-- `tsconfig.json` + `package.json`：仅对纯客户端做类型检查。
+## Files
 
-## 使用
+- `PoePayClient.ts`: engine-independent HTTP client (can be reused in other TS projects).
+- `PaymentDemo.ts`: Cocos component; bind EditBox/Label fields and call create/poll/simulate.
+- `tsconfig.json` + `package.json`: type-checking for the standalone client only.
 
-1. 新建 Cocos Creator 3.x 项目。
-2. 把两个 `.ts` 复制到 `assets/scripts/`。
-3. 场景节点挂载 `PaymentDemo`，在 Inspector 绑定：
-   - itemInput / amountInput / userInput（EditBox）
-   - statusLabel / urlLabel（Label）
-4. 按钮分别绑定 `onCreate` / `onPoll` / `onSimulate`。
-5. 先启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`），Play 预览。
+## Usage
 
-客户端类型检查：
+1. Create a Cocos Creator 3.x project.
+2. Copy both `.ts` files into `assets/scripts/`.
+3. Attach `PaymentDemo` to a scene node and bind in the Inspector:
+   - itemInput / amountInput / userInput (EditBox)
+   - statusLabel / urlLabel (Label)
+4. Bind buttons to `onCreate` / `onPoll` / `onSimulate`.
+5. Start the local mock sandbox first (see [`../README.md`](../README.md) "Local Mock Sandbox": `node sandbox/server.mjs`), then preview in Play mode.
+
+Client type check:
 
 ```bash
 cd examples/cocos-creator
@@ -26,7 +28,6 @@ npm install
 npm run typecheck
 ```
 
-## 生产注意
+## Production Notes
 
-示例把 sandbox API key 放在客户端。生产环境由游戏服务器创建支付，客户端只拿
-`pay_id`/`pay_url`。
+The example puts the sandbox API key in the client. In production, create payments on your game server and give the client only `pay_id`/`pay_url`.

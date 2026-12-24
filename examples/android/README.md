@@ -1,10 +1,12 @@
-# Android 原生示例（Kotlin）
+English | [简体中文](README.zh-CN.md)
 
-## 使用
+# Android Example (Kotlin)
 
-1. Android Studio 新建 **Empty Activity**（Kotlin；无需 AppCompat）。
-2. 把 `MainActivity.kt` 覆盖到 `app/src/main/java/com/example/poepay/`（按你的包名调整）。
-3. `AndroidManifest.xml` 添加：
+## Usage
+
+1. Create a new **Empty Activity** in Android Studio (Kotlin; no AppCompat required).
+2. Replace `MainActivity.kt` under `app/src/main/java/com/example/poepay/` (adjust for your package name).
+3. Add to `AndroidManifest.xml`:
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>
@@ -14,14 +16,13 @@
     ... >
 ```
 
-`usesCleartextTraffic` 仅用于本地 `http://` 沙盒；生产请用 HTTPS 并移除。
+`usesCleartextTraffic` is only for the local `http://` sandbox; use HTTPS and remove it in production.
 
-4. 启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`）；模拟器默认访问宿主机 `http://10.0.2.2:8090`。
-5. 运行 App：Create → Poll / Simulate → Open pay_url。
+4. Start the local mock sandbox (see [`../README.md`](../README.md) "Local Mock Sandbox": `node sandbox/server.mjs`); the emulator reaches the host at `http://10.0.2.2:8090` by default.
+5. Run the app: Create → Poll / Simulate → Open `pay_url`.
 
-## 说明
+## Notes
 
-- 纯 `HttpURLConnection`，没有第三方网络库。
-- `org.json` 是 Android 内置。
-- 示例把 sandbox API key 放在客户端；生产环境由游戏服务器创建支付。
-
+- Pure `HttpURLConnection`, no third-party network library.
+- `org.json` is built into Android.
+- The example puts the sandbox API key in the client; in production, create payments on your game server.

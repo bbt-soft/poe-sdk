@@ -1,42 +1,44 @@
-# PoE App API 本地 Mock 沙盒
+English | [简体中文](README.zh-CN.md)
 
-用于第三方开发者在本地联调 SDK/UI，零依赖（Node.js 18+），不需要额外后端服务、真实 PAR 或链节点。
+# PoE App API Local Mock Sandbox
+
+A zero-dependency local mock for third-party SDK/UI integration (Node.js 18+). No extra backend service, real PAR, or chain node is required.
 
 ```bash
-# 在 poe-sdk 仓库根目录执行
+# Run from the poe-sdk repository root
 node sandbox/server.mjs
 ```
 
-默认监听 `http://127.0.0.1:8090`：
+Defaults to `http://127.0.0.1:8090`:
 
-- API key：`sk_test`
-- app_id：`my_game`
-- payee：`100`
+- API key: `sk_test`
+- app_id: `my_game`
+- payee: `100`
 
-可用环境变量覆盖：
+Environment overrides:
 
-| 变量 | 默认值 | 说明 |
+| Variable | Default | Description |
 |---|---|---|
-| `POE_SANDBOX_HOST` | `127.0.0.1` | 监听地址 |
-| `POE_SANDBOX_PORT` | `8090` | 监听端口 |
-| `POE_SANDBOX_API_KEY` | `sk_test` | 示例/SDK 使用的 sandbox API key |
-| `POE_SANDBOX_APP_ID` | `my_game` | 返回的 app_id/merchant |
-| `POE_SANDBOX_PAYEE` | `100` | 返回的 payee 账户号 |
-| `POE_SANDBOX_PUBLIC_BASE` | `http://127.0.0.1:8090` | `pay_url` 前缀 |
-| `POE_SANDBOX_TTL_MS` | `900000` | 支付过期时间（毫秒） |
-| `POE_SANDBOX_REQUIRED_CONFIRMATIONS` | `6` | 返回的确认数 |
+| `POE_SANDBOX_HOST` | `127.0.0.1` | Listen address |
+| `POE_SANDBOX_PORT` | `8090` | Listen port |
+| `POE_SANDBOX_API_KEY` | `sk_test` | Sandbox API key used by examples/SDKs |
+| `POE_SANDBOX_APP_ID` | `my_game` | Returned app_id/merchant |
+| `POE_SANDBOX_PAYEE` | `100` | Returned payee account number |
+| `POE_SANDBOX_PUBLIC_BASE` | `http://127.0.0.1:8090` | `pay_url` prefix |
+| `POE_SANDBOX_TTL_MS` | `900000` | Payment TTL in milliseconds |
+| `POE_SANDBOX_REQUIRED_CONFIRMATIONS` | `6` | Returned confirmation count |
 
-支持 SDK 常用端点：
+Supported SDK endpoints:
 
 - `GET /healthz`
 - `POST /v1/app/pay`
-- `GET /v1/app/pay/{id}`（`?wait=` 直接忽略，立即返回当前状态）
-- `POST /v1/app/pay/{id}/finalize`（仅 `confirmed → finalized`）
-- `POST /v1/sandbox/pay/{id}/simulate`（`pending → confirmed`）
-- `GET /pay/{id}`（简单收银页占位）
+- `GET /v1/app/pay/{id}` (`?wait=` is ignored; returns current state immediately)
+- `POST /v1/app/pay/{id}/finalize` (`confirmed → finalized` only)
+- `POST /v1/sandbox/pay/{id}/simulate` (`pending → confirmed`)
+- `GET /pay/{id}` (simple checkout page placeholder)
 
-限制：
+Limitations:
 
-- 状态仅保存在内存，重启后清空；
-- 不连接 L1/L2、不模拟真实链上确认、不发送 Webhook 回调；
-- 仅用于本地 UI/接口联调，不是生产 App API 服务端。
+- State is kept in memory and cleared on restart;
+- Does not connect to L1/L2, simulate real chain confirmations, or send webhook callbacks;
+- For local UI/API integration only; not a production App API server.
