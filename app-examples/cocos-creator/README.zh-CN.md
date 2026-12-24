@@ -18,7 +18,7 @@
    - itemInput / amountInput / userInput（EditBox）
    - statusLabel / urlLabel（Label）
 4. 按钮分别绑定 `onCreate` / `onPoll` / `onSimulate`。
-5. 先启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`），Play 预览。
+5. 先启动本地 mock 沙盒（见 [`../README.zh-CN.md`](../README.zh-CN.md)「本地沙盒」：`node sandbox/server.mjs`），Play 预览。
 
 客户端类型检查：
 

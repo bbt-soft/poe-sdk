@@ -25,7 +25,7 @@ flutter run
 
 > `flutter create .` 不会覆盖已有的 `lib/`；如提示覆盖 `pubspec.yaml`，保留本目录版本即可。
 
-启动前先启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`）。
+启动前先启动本地 mock 沙盒（见 [`../README.zh-CN.md`](../README.zh-CN.md)「本地沙盒」：`node sandbox/server.mjs`）。
 默认配置：
 
 - Base URL：`http://127.0.0.1:8090`

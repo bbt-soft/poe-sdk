@@ -18,7 +18,7 @@
 
 `usesCleartextTraffic` 仅用于本地 `http://` 沙盒；生产请用 HTTPS 并移除。
 
-4. 启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`）；模拟器默认访问宿主机 `http://10.0.2.2:8090`。
+4. 启动本地 mock 沙盒（见 [`../README.zh-CN.md`](../README.zh-CN.md)「本地沙盒」：`node sandbox/server.mjs`）；模拟器默认访问宿主机 `http://10.0.2.2:8090`。
 5. 运行 App：Create → Poll / Simulate → Open pay_url。
 
 ## 说明

@@ -9,7 +9,7 @@
 1. 新建 Unity 项目。
 2. 把 `PoePayClient.cs`、`PaymentDemo.cs` 复制到 `Assets/PoE/`。
 3. 场景中新建空 GameObject，挂载 `PaymentDemo`。
-4. 启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`）。
+4. 启动本地 mock 沙盒（见 [`../README.zh-CN.md`](../README.zh-CN.md)「本地沙盒」：`node sandbox/server.mjs`）。
 5. 填 Base URL / sandbox API key，Play 模式：
    - `Create payment` → 展示 `pay_id`、`pay_url`；
    - `Poll status` → `GET /v1/app/pay/{id}?wait=30s`；

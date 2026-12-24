@@ -8,7 +8,7 @@
 
 | 示例 | 技术栈 | 说明 |
 |---|---|---|
-| [`flutter/`](flutter/) | Flutter/Dart | 依赖正式 [`../sdk/client/flutter/`](../sdk/client/flutter/) 包的最小 UI 示例 |
+| [`flutter/`](flutter/) | Flutter/Dart | 依赖正式 [`../sdk/client/flutter/`](../sdk/client/flutter/README.zh-CN.md) 包的最小 UI 示例 |
 | [`unity/`](unity/) | Unity/C# | `UnityWebRequest` + OnGUI 演示 |
 | [`cocos-creator/`](cocos-creator/) | Cocos Creator 3.x/TS | 纯 TS 客户端 + 组件示例 |
 | [`godot/`](godot/) | Godot 4/GDScript | `HTTPRequest` 客户端 + 场景脚本 |
@@ -45,7 +45,7 @@ Unreal / 其他引擎直接使用同一 REST 接口即可，参见 [`../docs/API
 node sandbox/server.mjs
 ```
 
-默认监听 `http://127.0.0.1:8090`，sandbox API key 为 `sk_test`，app_id 为 `my_game`，payee 为 `100`；可通过 `POE_SANDBOX_*` 环境变量覆盖，详见 [`../sandbox/README.md`](../sandbox/README.md)。
+默认监听 `http://127.0.0.1:8090`，sandbox API key 为 `sk_test`，app_id 为 `my_game`，payee 为 `100`；可通过 `POE_SANDBOX_*` 环境变量覆盖，详见 [`../sandbox/README.zh-CN.md`](../sandbox/README.zh-CN.md)。
 
 沙盒联调时，第 2 步可以直接跳过：
 

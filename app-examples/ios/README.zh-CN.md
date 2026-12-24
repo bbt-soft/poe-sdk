@@ -17,7 +17,7 @@
 </dict>
 ```
 
-4. 启动本地 mock 沙盒（见 [`../README.md`](../README.md)「本地沙盒」：`node sandbox/server.mjs`）；iOS 模拟器可用 `http://127.0.0.1:8090`。
+4. 启动本地 mock 沙盒（见 [`../README.zh-CN.md`](../README.zh-CN.md)「本地沙盒」：`node sandbox/server.mjs`）；iOS 模拟器可用 `http://127.0.0.1:8090`。
 5. 运行 App：Create → Poll / Simulate → Open pay_url。
 
 ## 说明

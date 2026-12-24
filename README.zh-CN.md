@@ -54,7 +54,7 @@ cd ../../client/flutter && flutter pub get && flutter test
 
 ## SDK 一览
 
-服务端 SDK 位于 `sdk/server/`，客户端 Flutter/Dart SDK 位于 `sdk/client/`，App 端 UI 示例位于 [`app-examples/`](app-examples/README.md)。
+服务端 SDK 位于 `sdk/server/`，客户端 Flutter/Dart SDK 位于 `sdk/client/`，App 端 UI 示例位于 [`app-examples/`](app-examples/README.zh-CN.md)。
 
 | 语言 | 位置 | 导入 / 包名 | 测试 |
 |---|---|---|---|
@@ -108,7 +108,7 @@ if (paid.isConfirmed()) {
 }
 ```
 
-构建/测试说明及 `WebhookVerifier` 回调验签见 [`sdk/server/java/README.md`](sdk/server/java/README.md)。
+构建/测试说明及 `WebhookVerifier` 回调验签见 [`sdk/server/java/README.zh-CN.md`](sdk/server/java/README.zh-CN.md)。
 
 ### Flutter/Dart
 
@@ -142,16 +142,16 @@ UI 演示：[`app-examples/flutter/`](app-examples/flutter/)。
 - **Base URL**：平台提供的 App API 地址（本地沙盒为 `http://127.0.0.1:8090`，安卓模拟器访问宿主机用 `http://10.0.2.2:8090`）；
 - **API key**：只保存在商户服务端，不要放进 Unity/Android/iOS/Cocos/Godot 等客户端包体；
 - 客户端只接收服务端创建的 `pay_id` / `pay_url` / `deeplink`。
-- 本地沙盒：`node sandbox/server.mjs`（默认 `http://127.0.0.1:8090`、`sk_test`），详见 [`sandbox/README.md`](sandbox/README.md)。
+- 本地沙盒：`node sandbox/server.mjs`（默认 `http://127.0.0.1:8090`、`sk_test`），详见 [`sandbox/README.zh-CN.md`](sandbox/README.zh-CN.md)。
 
 ---
 
 ## 文档
 
-- App 端 UI 示例：**[app-examples/README.md](app-examples/README.md)**
+- App 端 UI 示例：**[app-examples/README.zh-CN.md](app-examples/README.zh-CN.md)**
 - REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)**
 - English API reference: **[docs/API.md](docs/API.md)**
-- 本地 Mock 沙盒：**[sandbox/README.md](sandbox/README.md)**
+- 本地 Mock 沙盒：**[sandbox/README.zh-CN.md](sandbox/README.zh-CN.md)**
 - English README：**[README.md](README.md)**
 
 ---
