@@ -154,6 +154,7 @@ UI demo: [`app-examples/flutter/`](app-examples/flutter/).
 - Local mock sandbox: **[sandbox/README.md](sandbox/README.md)**
 - AI coding agent guide: **[AGENTS.md](AGENTS.md)**
 - LLM index: **[llms.txt](llms.txt)**
+- AI Payment MCP (personal AI assistants): **[bbt-soft/poe-mcp](https://github.com/bbt-soft/poe-mcp)**
 - Chinese README: **[README.zh-CN.md](README.zh-CN.md)**
 
 ---

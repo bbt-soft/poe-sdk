@@ -13,6 +13,7 @@ Repository: https://github.com/bbt-soft/poe-sdk
 - [AGENTS.md](AGENTS.md): instructions and guardrails for AI coding agents
 - [Sandbox](sandbox/README.md): zero-dependency local mock App API (`node sandbox/server.mjs`)
 - [App UI Examples](app-examples/README.md): Flutter, Unity, Cocos Creator, Godot, Android, iOS
+- [AI Payment MCP](https://github.com/bbt-soft/poe-mcp): separate repo for personal AI assistant payment tools (stdlib MCP server, sandbox-first, non-custodial)
 
 ## SDKs
 

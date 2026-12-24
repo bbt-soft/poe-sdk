@@ -154,6 +154,7 @@ UI 演示：[`app-examples/flutter/`](app-examples/flutter/)。
 - 本地 Mock 沙盒：**[sandbox/README.zh-CN.md](sandbox/README.zh-CN.md)**
 - AI coding 指南：**[AGENTS.md](AGENTS.md)**
 - LLM 索引：**[llms.txt](llms.txt)**
+- AI 支付 MCP（个人 AI 助理）：**[bbt-soft/poe-mcp](https://github.com/bbt-soft/poe-mcp)**
 - English README：**[README.md](README.md)**
 
 ---
