@@ -15,7 +15,7 @@
 | [`android/`](android/) | Android 原生/Kotlin | `HttpURLConnection` + 原生 UI |
 | [`ios/`](ios/) | iOS 原生/Swift | `URLSession` + 原生 UI |
 
-Unreal / 其他引擎直接使用同一 REST 接口即可，参见 [`../docs/API.md`](../docs/API.md)。
+Unreal / 其他引擎直接使用同一 REST 接口即可，参见 [`../docs/API.zh-CN.md`](../docs/API.zh-CN.md)。
 
 ## 接入配置
 

@@ -18,7 +18,7 @@
 
 > **PoE Pay SDK** — create payments, poll payment status, explicitly finalize, simulate sandbox payments, and verify webhooks across Go, JavaScript, Java, and Flutter/Dart.
 
-> Repository: **[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API reference: **[docs/API.md](docs/API.md)** (Chinese) · App examples: **[app-examples/README.md](app-examples/README.md)**
+> Repository: **[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API reference: **[docs/API.md](docs/API.md)** · App examples: **[app-examples/README.md](app-examples/README.md)**
 
 ---
 
