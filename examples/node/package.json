@@ -1,0 +1,20 @@
+{
+  "name": "@poe/sdk-node-examples",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Minimal runnable Node.js 18+ examples for PoE L1 RPC, wallet challenge signing, and L2 exit proof / anchor verification.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "balance": "node balance.mjs",
+    "sign": "node sign.mjs",
+    "proof": "node proof-anchor.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.1"
+  }
+}

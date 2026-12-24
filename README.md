@@ -30,6 +30,7 @@
 - **Webhook verification** — `X-PoE-Signature` HMAC-SHA256 helper (`WebhookVerifier`) in Java
 - **Built-in local sandbox** — zero-dependency Node mock server (`node sandbox/server.mjs`)
 - **App-side UI examples** — Flutter, Unity, Cocos Creator, Godot, Android, and iOS under `app-examples/`
+- **Runnable Node.js examples** — standalone L1 RPC, wallet challenge signing, and L2 proof/anchor scripts under `examples/node/`
 
 ---
 
@@ -149,6 +150,7 @@ UI demo: [`app-examples/flutter/`](app-examples/flutter/).
 ## Documentation
 
 - App-side UI examples: **[app-examples/README.md](app-examples/README.md)**
+- Node.js runnable examples: **[examples/node/README.md](examples/node/README.md)**
 - REST API reference: **[docs/API.md](docs/API.md)**
 - 中文 API 参考: **[docs/API.zh-CN.md](docs/API.zh-CN.md)**
 - Local mock sandbox: **[sandbox/README.md](sandbox/README.md)**

@@ -9,6 +9,7 @@ Standalone multi-language SDK repository for the PoE App API.
 - **Server-side SDKs** (merchant/backend): `sdk/server/go`, `sdk/server/js`, `sdk/server/java`
 - **Client-side SDK**: `sdk/client/flutter` (`poe_sdk`)
 - **App UI examples**: `app-examples/` (Flutter, Unity, Cocos Creator, Godot, Android, iOS)
+- **Node.js runnable examples**: `examples/node/` (standalone L1 RPC / wallet challenge signing / L2 proof-anchor scripts)
 - **Local mock sandbox**: `sandbox/server.mjs` (Node 18+, zero dependencies)
 - **Docs**: `README.md` / `README.zh-CN.md`, `docs/API.md` / `docs/API.zh-CN.md`
 - **LLM index**: `llms.txt`
@@ -37,6 +38,9 @@ cd sdk/client/flutter && flutter pub get && flutter test
 # Flutter app example
 cd app-examples/flutter && flutter pub get && flutter analyze
 
+# Node.js runnable examples
+cd examples/node && npm install && npm test
+
 # Local mock sandbox (run from repo root)
 node sandbox/server.mjs
 ```
@@ -53,7 +57,7 @@ node sandbox/server.mjs
 ## Security Rules
 
 - Never embed merchant API keys in client apps or production examples.
-- Never add private-key, seed-phrase, wallet-signing, or admin/ops capabilities to SDKs or the mock sandbox.
+- Never add private-key, seed-phrase, wallet-signing, or admin/ops capabilities to the SDK libraries (`sdk/`) or the mock sandbox (`sandbox/`). `examples/node/` is a standalone non-custodial demo directory (RPC / Merkle proof-anchor / demo challenge signing via env phrase only); never commit real phrases, keys, or secrets.
 - Do not log or hardcode API keys or webhook secrets.
 - Do not add parent/internal PoE repository references or external workspace paths; keep this repo standalone.
 - The mock sandbox is local-only and in-memory; clearly document that it does not connect to L1/L2 or send webhooks.

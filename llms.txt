@@ -13,6 +13,7 @@ Repository: https://github.com/bbt-soft/poe-sdk
 - [AGENTS.md](AGENTS.md): instructions and guardrails for AI coding agents
 - [Sandbox](sandbox/README.md): zero-dependency local mock App API (`node sandbox/server.mjs`)
 - [App UI Examples](app-examples/README.md): Flutter, Unity, Cocos Creator, Godot, Android, iOS
+- [Node.js Runnable Examples](examples/node/README.md): standalone L1 RPC balance, wallet challenge signing, L2 proof + anchor window verification
 - [AI Payment MCP](https://github.com/bbt-soft/poe-mcp): separate repo for personal AI assistant payment tools (stdlib MCP server, sandbox-first, non-custodial)
 
 ## SDKs
@@ -46,7 +47,7 @@ Repository: https://github.com/bbt-soft/poe-sdk
 
 - Keep merchant API keys on merchant servers only; never put them in client apps or examples for production.
 - `confirmed` is a confirmation policy state, not protocol-level BFT finality; `finalized` is an explicit merchant/API settlement state.
-- `sdk/server/*` are merchant/server-side SDKs; `sdk/client/flutter` is the client-side Flutter/Dart SDK; `app-examples/*` are app UI examples.
+- `sdk/server/*` are merchant/server-side SDKs; `sdk/client/flutter` is the client-side Flutter/Dart SDK; `app-examples/*` are app UI examples; `examples/node/*` are standalone non-custodial Node.js protocol examples (no real keys/secrets).
 - The local sandbox (`sandbox/server.mjs`) is an in-memory mock: no chain connection, no webhooks, no real funds.
 - This repository is standalone. Do not add references to parent/internal PoE repositories or files outside this repo.
 - Default documentation language is English; keep Chinese `.zh-CN.md` versions and language links in sync.

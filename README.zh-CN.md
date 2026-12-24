@@ -30,6 +30,7 @@
 - **Webhook 验签** — Java 提供 `X-PoE-Signature` HMAC-SHA256 验签工具 `WebhookVerifier`
 - **内置本地沙盒** — 零依赖 Node mock 服务 `node sandbox/server.mjs`
 - **App 端 UI 示例** — `app-examples/` 下的 Flutter、Unity、Cocos Creator、Godot、Android、iOS 示例
+- **可运行 Node.js 示例** — `examples/node/` 下的 L1 RPC、钱包 challenge 签名、L2 proof/锚定校验独立脚本
 
 ---
 
@@ -149,6 +150,7 @@ UI 演示：[`app-examples/flutter/`](app-examples/flutter/)。
 ## 文档
 
 - App 端 UI 示例：**[app-examples/README.zh-CN.md](app-examples/README.zh-CN.md)**
+- Node.js 可运行示例：**[examples/node/README.md](examples/node/README.md)**（支持 `POE_RPC_URL` / `POE_L2_URL` 等环境变量）
 - REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)**
 - English API reference: **[docs/API.md](docs/API.md)**
 - 本地 Mock 沙盒：**[sandbox/README.zh-CN.md](sandbox/README.zh-CN.md)**
