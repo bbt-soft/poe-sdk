@@ -8,7 +8,7 @@
 
 | 示例 | 技术栈 | 说明 |
 |---|---|---|
-| [`flutter/`](flutter/) | Flutter/Dart | 依赖正式 [`../flutter/`](../flutter/) 包的最小 UI 示例 |
+| [`flutter/`](flutter/) | Flutter/Dart | 依赖正式 [`../sdk/client/flutter/`](../sdk/client/flutter/) 包的最小 UI 示例 |
 | [`unity/`](unity/) | Unity/C# | `UnityWebRequest` + OnGUI 演示 |
 | [`cocos-creator/`](cocos-creator/) | Cocos Creator 3.x/TS | 纯 TS 客户端 + 组件示例 |
 | [`godot/`](godot/) | Godot 4/GDScript | `HTTPRequest` 客户端 + 场景脚本 |
@@ -61,7 +61,7 @@ POST /v1/sandbox/pay/{id}/simulate   -> status = confirmed（不触碰链；随�
 
 | 示例/包 | 验证 |
 |---|---|
-| Flutter SDK | `cd ../flutter && flutter test` 通过 |
+| Flutter 客户端 SDK | `cd ../sdk/client/flutter && flutter test` 通过 |
 | Flutter 示例 | `flutter analyze` 通过 |
 | Cocos Creator 纯客户端 | `tsc --noEmit` 通过 |
 | Android | `kotlinc` + Android SDK `android.jar` 编译通过 |

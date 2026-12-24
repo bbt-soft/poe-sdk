@@ -8,7 +8,7 @@ This directory provides payment integration examples for Flutter, Unity, Cocos C
 
 | Example | Stack | Description |
 |---|---|---|
-| [`flutter/`](flutter/) | Flutter/Dart | Minimal UI example using the [`../flutter/`](../flutter/) package |
+| [`flutter/`](flutter/) | Flutter/Dart | Minimal UI example using the [`../sdk/client/flutter/`](../sdk/client/flutter/) package |
 | [`unity/`](unity/) | Unity/C# | `UnityWebRequest` + OnGUI demo |
 | [`cocos-creator/`](cocos-creator/) | Cocos Creator 3.x/TS | Pure TS client + component example |
 | [`godot/`](godot/) | Godot 4/GDScript | `HTTPRequest` client + scene script |
@@ -61,7 +61,7 @@ POST /v1/sandbox/pay/{id}/simulate   -> status = confirmed (no chain interaction
 
 | Example/Package | Verification |
 |---|---|
-| Flutter SDK | `cd ../flutter && flutter test` passed |
+| Flutter client SDK | `cd ../sdk/client/flutter && flutter test` passed |
 | Flutter example | `flutter analyze` passed |
 | Cocos Creator client | `tsc --noEmit` passed |
 | Android | Compiled with `kotlinc` + Android SDK `android.jar` |

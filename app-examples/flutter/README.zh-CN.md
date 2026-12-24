@@ -2,13 +2,13 @@
 
 # Flutter 示例
 
-- 依赖正式 Flutter/Dart SDK 包 [`../../flutter/`](../../flutter/)（package `poe_sdk`，`PoePayClient` 支持 create / get / finalize / simulate）。
+- 依赖正式 Flutter/Dart 客户端 SDK 包 [`../../sdk/client/flutter/`](../../sdk/client/flutter/)（package `poe_sdk`，`PoePayClient` 支持 create / get / finalize / simulate）。
 - `lib/main.dart`：最小 UI（创建支付、打开 pay_url、轮询、沙盒模拟付款）。
 
 ## 运行 SDK 测试
 
 ```bash
-cd flutter
+cd sdk/client/flutter
 flutter pub get
 flutter test
 ```
@@ -18,7 +18,7 @@ flutter test
 本目录只包含 Dart 源码，没有平台 runner。用 Flutter 生成 runner：
 
 ```bash
-cd examples/flutter
+cd app-examples/flutter
 flutter create --platforms=android,ios .
 flutter run
 ```

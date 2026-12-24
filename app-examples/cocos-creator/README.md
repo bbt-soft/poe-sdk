@@ -23,7 +23,7 @@ Works with Cocos Creator 3.x (TypeScript).
 Client type check:
 
 ```bash
-cd examples/cocos-creator
+cd app-examples/cocos-creator
 npm install
 npm run typecheck
 ```

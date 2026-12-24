@@ -18,7 +18,7 @@
 
 > **PoE Pay SDK** — 覆盖创建支付、查询/长轮询、显式 finalize、沙盒模拟与 Webhook 验签，提供 Go、JavaScript、Java 与 Flutter/Dart 客户端。
 
-> 仓库：**[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API 参考：**[docs/API.md](docs/API.md)** · 示例：**[examples/README.md](examples/README.md)**
+> 仓库：**[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API 参考：**[docs/API.md](docs/API.md)** · App 端示例：**[app-examples/README.md](app-examples/README.md)**
 
 ---
 
@@ -45,28 +45,30 @@ node sandbox/server.mjs
 # 默认：http://127.0.0.1:8090 · API key sk_test · app_id my_game
 
 # 3. 运行 SDK 测试（终端 2）
-cd go && go test ./...
+cd sdk/server/go && go test ./...
 cd ../js && npm test
-cd ../flutter && flutter pub get && flutter test
+cd ../../client/flutter && flutter pub get && flutter test
 ```
 
 ---
 
 ## SDK 一览
 
+服务端 SDK 位于 `sdk/server/`，客户端 Flutter/Dart SDK 位于 `sdk/client/`，App 端 UI 示例位于 [`app-examples/`](app-examples/README.md)。
+
 | 语言 | 位置 | 导入 / 包名 | 测试 |
 |---|---|---|---|
-| Go | `go/poeapi` | `github.com/bbt-soft/poe-sdk/go/poeapi` | `cd go && go test ./...` |
-| JavaScript | `js/poe-api.mjs` | ES module | `cd js && npm test` |
-| Java | `java/` | `io.poe.sdk.*` | `SdkSmokeTest` / `mvn package` |
-| Flutter/Dart | `flutter/` | `poe_sdk` | `cd flutter && flutter pub get && flutter test` |
+| Go（服务端） | `sdk/server/go/poeapi` | `github.com/bbt-soft/poe-sdk/sdk/server/go/poeapi` | `cd sdk/server/go && go test ./...` |
+| JavaScript（服务端） | `sdk/server/js/poe-api.mjs` | ES module | `cd sdk/server/js && npm test` |
+| Java（服务端） | `sdk/server/java/` | `io.poe.sdk.*` | `SdkSmokeTest` / `mvn package` |
+| Flutter/Dart（客户端） | `sdk/client/flutter/` | `poe_sdk` | `cd sdk/client/flutter && flutter pub get && flutter test` |
 
 ### Go
 
 ```go
 import (
     "context"
-    "github.com/bbt-soft/poe-sdk/go/poeapi"
+    "github.com/bbt-soft/poe-sdk/sdk/server/go/poeapi"
 )
 
 c := poeapi.New("https://api.poenetwork.io", "sk_test")
@@ -83,7 +85,7 @@ if err == nil && p.Status == poeapi.StatusConfirmed {
 ### JavaScript
 
 ```js
-import { PoeClient, PaymentStatus } from './js/poe-api.mjs';
+import { PoeClient, PaymentStatus } from './sdk/server/js/poe-api.mjs';
 
 const client = new PoeClient({ baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_test' });
 const p = await client.createPayment({ item: 'gold_sword', amount: '10.00', user: '12345-67' });
@@ -106,7 +108,7 @@ if (paid.isConfirmed()) {
 }
 ```
 
-构建/测试说明及 `WebhookVerifier` 回调验签见 [`java/README.md`](java/README.md)。
+构建/测试说明及 `WebhookVerifier` 回调验签见 [`sdk/server/java/README.md`](sdk/server/java/README.md)。
 
 ### Flutter/Dart
 
@@ -117,7 +119,7 @@ final client = PoePayClient(baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_te
 final p = await client.create(item: 'gold_sword', amount: '10.00', user: '12345-67');
 ```
 
-UI 演示：[`examples/flutter/`](examples/flutter/)。
+UI 演示：[`app-examples/flutter/`](app-examples/flutter/)。
 
 ---
 
@@ -146,7 +148,7 @@ UI 演示：[`examples/flutter/`](examples/flutter/)。
 
 ## 文档
 
-- 示例总览：**[examples/README.md](examples/README.md)**
+- App 端 UI 示例：**[app-examples/README.md](app-examples/README.md)**
 - REST API 参考：**[docs/API.md](docs/API.md)**
 - 本地 Mock 沙盒：**[sandbox/README.md](sandbox/README.md)**
 - English README：**[README.md](README.md)**

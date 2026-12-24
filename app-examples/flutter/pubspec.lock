@@ -163,7 +163,7 @@ packages:
   poe_sdk:
     dependency: "direct main"
     description:
-      path: "../../flutter"
+      path: "../../sdk/client/flutter"
       relative: true
     source: path
     version: "0.1.0"

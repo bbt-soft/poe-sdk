@@ -23,7 +23,7 @@
 客户端类型检查：
 
 ```bash
-cd examples/cocos-creator
+cd app-examples/cocos-creator
 npm install
 npm run typecheck
 ```

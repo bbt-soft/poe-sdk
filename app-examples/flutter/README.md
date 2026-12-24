@@ -2,13 +2,13 @@ English | [简体中文](README.zh-CN.md)
 
 # Flutter Example
 
-- Uses the official Flutter/Dart SDK package [`../../flutter/`](../../flutter/) (package `poe_sdk`; `PoePayClient` supports create / get / finalize / simulate).
+- Uses the official Flutter/Dart client SDK package [`../../sdk/client/flutter/`](../../sdk/client/flutter/) (package `poe_sdk`; `PoePayClient` supports create / get / finalize / simulate).
 - `lib/main.dart`: minimal UI (create payment, open `pay_url`, poll, simulate sandbox payment).
 
 ## Run SDK Tests
 
 ```bash
-cd flutter
+cd sdk/client/flutter
 flutter pub get
 flutter test
 ```
@@ -18,7 +18,7 @@ flutter test
 This directory contains Dart sources only, with no platform runner. Generate runners with Flutter:
 
 ```bash
-cd examples/flutter
+cd app-examples/flutter
 flutter create --platforms=android,ios .
 flutter run
 ```

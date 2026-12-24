@@ -6,7 +6,7 @@ A lightweight Dart/Flutter client for merchant backends or controlled apps, wrap
 
 > Keep the merchant API key on your backend only; in production, mobile apps should create payments through a backend proxy and never bundle production keys.
 
-Location: `flutter/` (package `poe_sdk`).
+Location: `sdk/client/flutter/` (package `poe_sdk`).
 
 ```dart
 import 'package:poe_sdk/poe_pay_client.dart';
@@ -25,9 +25,9 @@ Status semantics: `pending → included → confirmed → finalized`; `confirmed
 Test:
 
 ```bash
-cd flutter
+cd sdk/client/flutter
 flutter pub get
 flutter test
 ```
 
-UI demo: [`../examples/flutter/`](../examples/flutter/).
+UI demo: [`../../../app-examples/flutter/`](../../../app-examples/flutter/).

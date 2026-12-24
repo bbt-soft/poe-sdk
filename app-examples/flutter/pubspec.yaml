@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   poe_sdk:
-    path: ../../flutter
+    path: ../../sdk/client/flutter
   url_launcher: ^6.3.1
 
 dev_dependencies:

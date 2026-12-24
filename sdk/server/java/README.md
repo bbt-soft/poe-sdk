@@ -35,7 +35,7 @@ if (paid.getStatusEnum() == PaymentStatus.CONFIRMED) {
 No third-party dependencies; use JDK 17 directly:
 
 ```bash
-cd java
+cd sdk/server/java
 mkdir -p build
 javac -encoding UTF-8 -d build \
   $(find src/main/java -name '*.java') \

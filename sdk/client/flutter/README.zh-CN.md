@@ -6,7 +6,7 @@
 
 > 商户 API key 只能放在商户后端；移动端生产环境应通过后端代理创建支付，不要把生产 key 打包进客户端。
 
-位置：`flutter/`（package 名 `poe_sdk`）。
+位置：`sdk/client/flutter/`（package 名 `poe_sdk`）。
 
 ```dart
 import 'package:poe_sdk/poe_pay_client.dart';
@@ -25,9 +25,9 @@ if (got.isConfirmed) {
 测试：
 
 ```bash
-cd flutter
+cd sdk/client/flutter
 flutter pub get
 flutter test
 ```
 
-UI 演示见 [`../examples/flutter/`](../examples/flutter/)。
+UI 演示见 [`../../../app-examples/flutter/`](../../../app-examples/flutter/)。

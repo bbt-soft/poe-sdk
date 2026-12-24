@@ -18,7 +18,7 @@
 
 > **PoE Pay SDK** — create payments, poll payment status, explicitly finalize, simulate sandbox payments, and verify webhooks across Go, JavaScript, Java, and Flutter/Dart.
 
-> Repository: **[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API reference: **[docs/API.md](docs/API.md)** (Chinese) · Examples: **[examples/README.md](examples/README.md)**
+> Repository: **[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API reference: **[docs/API.md](docs/API.md)** (Chinese) · App examples: **[app-examples/README.md](app-examples/README.md)**
 
 ---
 
@@ -45,28 +45,30 @@ node sandbox/server.mjs
 # defaults: http://127.0.0.1:8090 · API key sk_test · app_id my_game
 
 # 3. run SDK tests (terminal 2)
-cd go && go test ./...
+cd sdk/server/go && go test ./...
 cd ../js && npm test
-cd ../flutter && flutter pub get && flutter test
+cd ../../client/flutter && flutter pub get && flutter test
 ```
 
 ---
 
 ## SDKs
 
+Server-side SDKs live under `sdk/server/`; the client-side Flutter/Dart SDK lives under `sdk/client/`. App-side UI examples live in [`app-examples/`](app-examples/README.md).
+
 | Language | Location | Import / Package | Test |
 |---|---|---|---|
-| Go | `go/poeapi` | `github.com/bbt-soft/poe-sdk/go/poeapi` | `cd go && go test ./...` |
-| JavaScript | `js/poe-api.mjs` | ES module | `cd js && npm test` |
-| Java | `java/` | `io.poe.sdk.*` | `SdkSmokeTest` / `mvn package` |
-| Flutter/Dart | `flutter/` | `poe_sdk` | `cd flutter && flutter pub get && flutter test` |
+| Go (server) | `sdk/server/go/poeapi` | `github.com/bbt-soft/poe-sdk/sdk/server/go/poeapi` | `cd sdk/server/go && go test ./...` |
+| JavaScript (server) | `sdk/server/js/poe-api.mjs` | ES module | `cd sdk/server/js && npm test` |
+| Java (server) | `sdk/server/java/` | `io.poe.sdk.*` | `SdkSmokeTest` / `mvn package` |
+| Flutter/Dart (client) | `sdk/client/flutter/` | `poe_sdk` | `cd sdk/client/flutter && flutter pub get && flutter test` |
 
 ### Go
 
 ```go
 import (
     "context"
-    "github.com/bbt-soft/poe-sdk/go/poeapi"
+    "github.com/bbt-soft/poe-sdk/sdk/server/go/poeapi"
 )
 
 c := poeapi.New("https://api.poenetwork.io", "sk_test")
@@ -83,7 +85,7 @@ if err == nil && p.Status == poeapi.StatusConfirmed {
 ### JavaScript
 
 ```js
-import { PoeClient, PaymentStatus } from './js/poe-api.mjs';
+import { PoeClient, PaymentStatus } from './sdk/server/js/poe-api.mjs';
 
 const client = new PoeClient({ baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_test' });
 const p = await client.createPayment({ item: 'gold_sword', amount: '10.00', user: '12345-67' });
@@ -106,7 +108,7 @@ if (paid.isConfirmed()) {
 }
 ```
 
-See [`java/README.md`](java/README.md) for build/test instructions and callback verification with `WebhookVerifier`.
+See [`sdk/server/java/README.md`](sdk/server/java/README.md) for build/test instructions and callback verification with `WebhookVerifier`.
 
 ### Flutter/Dart
 
@@ -117,7 +119,7 @@ final client = PoePayClient(baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_te
 final p = await client.create(item: 'gold_sword', amount: '10.00', user: '12345-67');
 ```
 
-UI demo: [`examples/flutter/`](examples/flutter/).
+UI demo: [`app-examples/flutter/`](app-examples/flutter/).
 
 ---
 
@@ -146,7 +148,7 @@ UI demo: [`examples/flutter/`](examples/flutter/).
 
 ## Documentation
 
-- Examples overview: **[examples/README.md](examples/README.md)**
+- App-side UI examples: **[app-examples/README.md](app-examples/README.md)**
 - REST API reference: **[docs/API.md](docs/API.md)**
 - Local mock sandbox: **[sandbox/README.md](sandbox/README.md)**
 - Chinese README: **[README.zh-CN.md](README.zh-CN.md)**
