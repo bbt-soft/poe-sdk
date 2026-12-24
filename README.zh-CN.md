@@ -1,6 +1,6 @@
 <h1 align="center">PoE Pay SDK</h1>
 
-<h3 align="center">PoE App API 官方多语言客户端库 — 支持 Go、JavaScript、Java 与 Flutter/Dart。</h3>
+<h3 align="center">PoE App API 官方多语言 SDK — 服务端 Go、JavaScript、Java 与客户端 Flutter/Dart。</h3>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Go-00ADD8.svg?logo=go&logoColor=white" alt="Go">
@@ -16,7 +16,7 @@
 
 ---
 
-> **PoE Pay SDK** — 覆盖创建支付、查询/长轮询、显式 finalize、沙盒模拟与 Webhook 验签，提供 Go、JavaScript、Java 与 Flutter/Dart 客户端。
+> **PoE Pay SDK** — 覆盖创建支付、查询/长轮询、显式 finalize、沙盒模拟与 Webhook 验签，提供服务端 Go、JavaScript、Java SDK 与客户端 Flutter/Dart SDK。
 
 > 仓库：**[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)** · App 端示例：**[app-examples/README.md](app-examples/README.md)**
 
@@ -24,12 +24,12 @@
 
 ## 特性
 
-- **多语言 SDK** — Go、JavaScript（ES module）、Java 17+ 与 Flutter/Dart（`poe_sdk`）
+- **多语言 SDK** — 服务端 Go、JavaScript（ES module）、Java 17+ 与客户端 Flutter/Dart（`poe_sdk`）
 - **完整支付生命周期** — `pending → included → confirmed → finalized`，以及 `expired` / `failed`
-- **零第三方依赖客户端** — Go、JS、Java 无第三方依赖；Flutter 仅依赖 `http`
+- **零第三方依赖服务端 SDK** — Go、JS、Java 无第三方依赖；Flutter 仅依赖 `http`
 - **Webhook 验签** — Java 提供 `X-PoE-Signature` HMAC-SHA256 验签工具 `WebhookVerifier`
 - **内置本地沙盒** — 零依赖 Node mock 服务 `node sandbox/server.mjs`
-- **多引擎接入示例** — Flutter、Unity、Cocos Creator、Godot、Android、iOS
+- **App 端 UI 示例** — `app-examples/` 下的 Flutter、Unity、Cocos Creator、Godot、Android、iOS 示例
 
 ---
 
@@ -150,6 +150,7 @@ UI 演示：[`app-examples/flutter/`](app-examples/flutter/)。
 
 - App 端 UI 示例：**[app-examples/README.md](app-examples/README.md)**
 - REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)**
+- English API reference: **[docs/API.md](docs/API.md)**
 - 本地 Mock 沙盒：**[sandbox/README.md](sandbox/README.md)**
 - English README：**[README.md](README.md)**
 

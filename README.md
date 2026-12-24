@@ -1,6 +1,6 @@
 <h1 align="center">PoE Pay SDK</h1>
 
-<h3 align="center">Official multi-language client SDKs for the PoE App API — Go, JavaScript, Java, and Flutter/Dart.</h3>
+<h3 align="center">Official multi-language SDKs for the PoE App API — server-side Go, JavaScript, Java, and client-side Flutter/Dart.</h3>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Go-00ADD8.svg?logo=go&logoColor=white" alt="Go">
@@ -16,7 +16,7 @@
 
 ---
 
-> **PoE Pay SDK** — create payments, poll payment status, explicitly finalize, simulate sandbox payments, and verify webhooks across Go, JavaScript, Java, and Flutter/Dart.
+> **PoE Pay SDK** — create payments, poll payment status, explicitly finalize, simulate sandbox payments, and verify webhooks across server-side Go, JavaScript, and Java, plus the client-side Flutter/Dart SDK.
 
 > Repository: **[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API reference: **[docs/API.md](docs/API.md)** · App examples: **[app-examples/README.md](app-examples/README.md)**
 
@@ -24,12 +24,12 @@
 
 ## Features
 
-- **Multi-language SDKs** — Go, JavaScript (ES module), Java 17+, and Flutter/Dart (`poe_sdk`)
+- **Multi-language SDKs** — server-side Go, JavaScript (ES module), Java 17+, and client-side Flutter/Dart (`poe_sdk`)
 - **Full payment lifecycle** — `pending → included → confirmed → finalized`, plus `expired` / `failed`
-- **Zero-dependency clients** — no third-party dependencies in Go, JS, or Java; Flutter only depends on `http`
+- **Zero-dependency server SDKs** — no third-party dependencies in Go, JS, or Java; Flutter only depends on `http`
 - **Webhook verification** — `X-PoE-Signature` HMAC-SHA256 helper (`WebhookVerifier`) in Java
 - **Built-in local sandbox** — zero-dependency Node mock server (`node sandbox/server.mjs`)
-- **Integration examples** — Flutter, Unity, Cocos Creator, Godot, Android, and iOS
+- **App-side UI examples** — Flutter, Unity, Cocos Creator, Godot, Android, and iOS under `app-examples/`
 
 ---
 
@@ -150,6 +150,7 @@ UI demo: [`app-examples/flutter/`](app-examples/flutter/).
 
 - App-side UI examples: **[app-examples/README.md](app-examples/README.md)**
 - REST API reference: **[docs/API.md](docs/API.md)**
+- 中文 API 参考: **[docs/API.zh-CN.md](docs/API.zh-CN.md)**
 - Local mock sandbox: **[sandbox/README.md](sandbox/README.md)**
 - Chinese README: **[README.zh-CN.md](README.zh-CN.md)**
 
