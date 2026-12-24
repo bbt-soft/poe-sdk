@@ -1,0 +1,19 @@
+# build output
+*.class
+*.test
+/node_modules/
+build/
+target/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Flutter library lockfile (examples are applications and may keep theirs)
+/flutter/pubspec.lock
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

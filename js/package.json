@@ -1,0 +1,24 @@
+{
+  "name": "@poe/app-api-client",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dependency-free JavaScript client for the PoE merchant App API.",
+  "license": "MIT",
+  "homepage": "https://github.com/bbt-soft/poe-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bbt-soft/poe-sdk.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://github.com/bbt-soft/poe-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./poe-api.mjs",
+  "exports": "./poe-api.mjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}

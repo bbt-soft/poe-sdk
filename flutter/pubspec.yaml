@@ -1,0 +1,16 @@
+name: poe_sdk
+description: Thin Dart/Flutter client for the PoE merchant App API.
+version: 0.1.0
+repository: https://github.com/bbt-soft/poe-sdk
+issue_tracker: https://github.com/bbt-soft/poe-sdk/issues
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  http: ^1.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
