@@ -18,7 +18,7 @@
 
 > **PoE Pay SDK** — 覆盖创建支付、查询/长轮询、显式 finalize、沙盒模拟与 Webhook 验签，提供服务端 Go、JavaScript、Java SDK 与客户端 Flutter/Dart SDK。
 
-> 仓库：**[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)** · App 端示例：**[app-examples/README.md](app-examples/README.md)**
+> 仓库：**[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API 参考：**[docs/API.zh-CN.md](docs/API.zh-CN.md)** · App 端示例：**[app-examples/README.zh-CN.md](app-examples/README.zh-CN.md)**
 
 ---
 
