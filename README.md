@@ -1,44 +1,67 @@
-English | [简体中文](README.zh-CN.md)
+<h1 align="center">PoE Pay SDK</h1>
 
-# PoE Pay SDK
+<h3 align="center">Official multi-language client SDKs for the PoE App API — Go, JavaScript, Java, and Flutter/Dart.</h3>
 
-Official multi-language client SDKs for the PoE App API: Go, JavaScript, Java, and Flutter/Dart. Covers creating payments, polling, explicit finalization, sandbox simulation, and webhook signature verification.
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-00ADD8.svg?logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Java-ED8B00.svg?logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/Flutter-2DBCF2.svg?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
+</p>
 
-Repository: <https://github.com/bbt-soft/poe-sdk>
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-## Payment Status Semantics
+---
 
-`pending → included → confirmed → finalized`
+> **PoE Pay SDK** — create payments, poll payment status, explicitly finalize, simulate sandbox payments, and verify webhooks across Go, JavaScript, Java, and Flutter/Dart.
 
-- `pending`: the payment has been created.
-- `included`: the payment has been observed in an L1 block or the L2 Hub ledger.
-- `confirmed`: the confirmation policy is met (L1 `POE_APP_API_CONFIRMATIONS` defaults to 6; L2 Hub observation counts as operator-level confirmation); callbacks may be triggered. **This is not protocol-level BFT finality.**
-- `finalized`: the merchant/API explicitly settled the payment after `confirmed` (`POST /v1/app/pay/{id}/finalize`); this is not absolute protocol-level irreversibility.
-- `expired` / `failed`: terminal failure states.
+> Repository: **[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API reference: **[docs/API.md](docs/API.md)** (Chinese) · Examples: **[examples/README.md](examples/README.md)**
 
-`?wait=` keeps waiting while the payment is `pending`/`included` until it reaches a terminal state or times out.
+---
 
-## Repository Layout
+## Features
 
-```text
-go/          Go SDK (go/go.mod and go/poeapi)
-js/          JavaScript ES module SDK (zero dependencies)
-java/        Java 17+ SDK (Maven / javac)
-flutter/     Flutter/Dart package poe_sdk
-examples/    Flutter / Unity / Cocos Creator / Godot / Android / iOS examples
-sandbox/     Local mock sandbox (Node 18+, zero dependencies)
-docs/API.md  Third-party REST API reference (Chinese)
+- **Multi-language SDKs** — Go, JavaScript (ES module), Java 17+, and Flutter/Dart (`poe_sdk`)
+- **Full payment lifecycle** — `pending → included → confirmed → finalized`, plus `expired` / `failed`
+- **Zero-dependency clients** — no third-party dependencies in Go, JS, or Java; Flutter only depends on `http`
+- **Webhook verification** — `X-PoE-Signature` HMAC-SHA256 helper (`WebhookVerifier`) in Java
+- **Built-in local sandbox** — zero-dependency Node mock server (`node sandbox/server.mjs`)
+- **Integration examples** — Flutter, Unity, Cocos Creator, Godot, Android, and iOS
+
+---
+
+## Quick Start
+
+```bash
+# 1. clone the repository
+git clone https://github.com/bbt-soft/poe-sdk.git
+cd poe-sdk
+
+# 2. start the local mock sandbox (terminal 1)
+node sandbox/server.mjs
+# defaults: http://127.0.0.1:8090 · API key sk_test · app_id my_game
+
+# 3. run SDK tests (terminal 2)
+cd go && go test ./...
+cd ../js && npm test
+cd ../flutter && flutter pub get && flutter test
 ```
 
-## Before You Start
+---
 
-- **Base URL**: the App API URL provided by the platform (local sandbox: `http://127.0.0.1:8090`; Android emulator: `http://10.0.2.2:8090`).
-- **API key**: keep it on your merchant backend only; never embed it in Unity/Android/iOS/Cocos/Godot client builds.
-- Clients should only receive `pay_id` / `pay_url` / `deeplink` returned by your backend.
+## SDKs
 
-## Go SDK
+| Language | Location | Import / Package | Test |
+|---|---|---|---|
+| Go | `go/poeapi` | `github.com/bbt-soft/poe-sdk/go/poeapi` | `cd go && go test ./...` |
+| JavaScript | `js/poe-api.mjs` | ES module | `cd js && npm test` |
+| Java | `java/` | `io.poe.sdk.*` | `SdkSmokeTest` / `mvn package` |
+| Flutter/Dart | `flutter/` | `poe_sdk` | `cd flutter && flutter pub get && flutter test` |
 
-Location: `go/poeapi`; module: `github.com/bbt-soft/poe-sdk/go`.
+### Go
 
 ```go
 import (
@@ -57,11 +80,7 @@ if err == nil && p.Status == poeapi.StatusConfirmed {
 // Sandbox: c.SimulatePayment(ctx, p.PayID)
 ```
 
-Test: `cd go && go test ./...`.
-
-## JavaScript SDK
-
-Location: `js/poe-api.mjs` (ES module, zero dependencies, Node 18+ / browsers).
+### JavaScript
 
 ```js
 import { PoeClient, PaymentStatus } from './js/poe-api.mjs';
@@ -74,11 +93,7 @@ if (paid.status === PaymentStatus.CONFIRMED) {
 }
 ```
 
-Test: `cd js && npm test` (Node built-in test runner).
-
-## Java SDK
-
-Location: `java/` (Java 17+, zero third-party dependencies, server-side only).
+### Java
 
 ```java
 import io.poe.sdk.*;
@@ -91,11 +106,9 @@ if (paid.isConfirmed()) {
 }
 ```
 
-Test: see [`java/README.md`](java/README.md) (`javac`/`java` with `SdkSmokeTest`, or `mvn package`); use `WebhookVerifier` for callback verification.
+See [`java/README.md`](java/README.md) for build/test instructions and callback verification with `WebhookVerifier`.
 
-## Flutter SDK
-
-Location: `flutter/` (package `poe_sdk`). Supports create / get / finalize / simulate and provides `isIncluded`, `isFinalized`, and `isTerminal` helpers.
+### Flutter/Dart
 
 ```dart
 import 'package:poe_sdk/poe_pay_client.dart';
@@ -104,14 +117,42 @@ final client = PoePayClient(baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_te
 final p = await client.create(item: 'gold_sword', amount: '10.00', user: '12345-67');
 ```
 
-Test: `cd flutter && flutter pub get && flutter test`. UI demo: [`examples/flutter/`](examples/flutter/).
+UI demo: [`examples/flutter/`](examples/flutter/).
 
-## Examples and API Docs
+---
 
-- Examples overview: [`examples/README.md`](examples/README.md)
-- REST API reference: [`docs/API.md`](docs/API.md) (Chinese)
+## Payment Status
+
+`pending → included → confirmed → finalized`
+
+- `pending`: the payment has been created.
+- `included`: the payment has been observed in an L1 block or the L2 Hub ledger.
+- `confirmed`: the confirmation policy is met (L1 `POE_APP_API_CONFIRMATIONS` defaults to 6; L2 Hub observation counts as operator-level confirmation); callbacks may be triggered. **This is not protocol-level BFT finality.**
+- `finalized`: the merchant/API explicitly settled the payment after `confirmed` (`POST /v1/app/pay/{id}/finalize`); this is not absolute protocol-level irreversibility.
+- `expired` / `failed`: terminal failure states.
+
+`?wait=` keeps waiting while the payment is `pending`/`included` until it reaches a terminal state or times out.
+
+---
+
+## Configuration
+
+- **Base URL**: the App API URL provided by the platform (local sandbox: `http://127.0.0.1:8090`; Android emulator: `http://10.0.2.2:8090`).
+- **API key**: keep it on your merchant backend only; never embed it in Unity/Android/iOS/Cocos/Godot client builds.
+- Clients should only receive `pay_id` / `pay_url` / `deeplink` returned by your backend.
 - Local sandbox: `node sandbox/server.mjs` (defaults to `http://127.0.0.1:8090`, API key `sk_test`); see [`sandbox/README.md`](sandbox/README.md).
+
+---
+
+## Documentation
+
+- Examples overview: **[examples/README.md](examples/README.md)**
+- REST API reference: **[docs/API.md](docs/API.md)**
+- Local mock sandbox: **[sandbox/README.md](sandbox/README.md)**
+- Chinese README: **[README.zh-CN.md](README.zh-CN.md)**
+
+---
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT License — see [LICENSE](LICENSE).

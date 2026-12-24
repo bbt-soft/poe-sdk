@@ -1,44 +1,67 @@
-[English](README.md) | 简体中文
+<h1 align="center">PoE Pay SDK</h1>
 
-# PoE Pay SDK
+<h3 align="center">PoE App API 官方多语言客户端库 — 支持 Go、JavaScript、Java 与 Flutter/Dart。</h3>
 
-PoE App API 官方多语言客户端库：Go、JavaScript、Java、Flutter/Dart，覆盖创建支付、查询/长轮询、显式 finalize、沙盒模拟与 Webhook 验签。
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-00ADD8.svg?logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Java-ED8B00.svg?logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/Flutter-2DBCF2.svg?logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
+</p>
 
-仓库：<https://github.com/bbt-soft/poe-sdk>
+<p align="center">
+  <a href="README.md">English</a> | <strong>简体中文</strong>
+</p>
 
-## 支付状态语义
+---
 
-`pending → included → confirmed → finalized`
+> **PoE Pay SDK** — 覆盖创建支付、查询/长轮询、显式 finalize、沙盒模拟与 Webhook 验签，提供 Go、JavaScript、Java 与 Flutter/Dart 客户端。
 
-- `pending`：订单已创建；
-- `included`：已观察到 L1 区块或 L2 Hub 账本记录；
-- `confirmed`：达到确认策略（L1 `POE_APP_API_CONFIRMATIONS` 默认 6；L2 Hub 观测按运营层确认），可触发回调；**不是协议 BFT 最终性**；
-- `finalized`：商户/API 在 `confirmed` 后显式结算完成（`POST /v1/app/pay/{id}/finalize`），不是协议层绝对不可逆；
-- `expired` / `failed`：失败态。
+> 仓库：**[bbt-soft/poe-sdk](https://github.com/bbt-soft/poe-sdk)** · REST API 参考：**[docs/API.md](docs/API.md)** · 示例：**[examples/README.md](examples/README.md)**
 
-`?wait=` 在 `pending`/`included` 时继续等待，直至进入终态或超时。
+---
 
-## 仓库结构
+## 特性
 
-```text
-go/          Go SDK（go/go.mod 与包 go/poeapi）
-js/          JavaScript ES module SDK（零依赖）
-java/        Java 17+ SDK（Maven / javac）
-flutter/     Flutter/Dart 包 poe_sdk
-examples/    Flutter / Unity / Cocos Creator / Godot / Android / iOS 接入示例
-sandbox/     本地 Mock 沙盒（Node 18+，零依赖）
-docs/API.md  第三方接入 REST API 参考
+- **多语言 SDK** — Go、JavaScript（ES module）、Java 17+ 与 Flutter/Dart（`poe_sdk`）
+- **完整支付生命周期** — `pending → included → confirmed → finalized`，以及 `expired` / `failed`
+- **零第三方依赖客户端** — Go、JS、Java 无第三方依赖；Flutter 仅依赖 `http`
+- **Webhook 验签** — Java 提供 `X-PoE-Signature` HMAC-SHA256 验签工具 `WebhookVerifier`
+- **内置本地沙盒** — 零依赖 Node mock 服务 `node sandbox/server.mjs`
+- **多引擎接入示例** — Flutter、Unity、Cocos Creator、Godot、Android、iOS
+
+---
+
+## 快速开始
+
+```bash
+# 1. 获取仓库
+git clone https://github.com/bbt-soft/poe-sdk.git
+cd poe-sdk
+
+# 2. 启动本地 mock 沙盒（终端 1）
+node sandbox/server.mjs
+# 默认：http://127.0.0.1:8090 · API key sk_test · app_id my_game
+
+# 3. 运行 SDK 测试（终端 2）
+cd go && go test ./...
+cd ../js && npm test
+cd ../flutter && flutter pub get && flutter test
 ```
 
-## 接入前准备
+---
 
-- **Base URL**：平台提供的 App API 地址（本地沙盒为 `http://127.0.0.1:8090`，安卓模拟器访问宿主机用 `http://10.0.2.2:8090`）；
-- **API key**：只保存在商户服务端，不要放进 Unity/Android/iOS/Cocos/Godot 等客户端包体；
-- 客户端只接收服务端创建的 `pay_id` / `pay_url` / `deeplink`。
+## SDK 一览
 
-## Go SDK
+| 语言 | 位置 | 导入 / 包名 | 测试 |
+|---|---|---|---|
+| Go | `go/poeapi` | `github.com/bbt-soft/poe-sdk/go/poeapi` | `cd go && go test ./...` |
+| JavaScript | `js/poe-api.mjs` | ES module | `cd js && npm test` |
+| Java | `java/` | `io.poe.sdk.*` | `SdkSmokeTest` / `mvn package` |
+| Flutter/Dart | `flutter/` | `poe_sdk` | `cd flutter && flutter pub get && flutter test` |
 
-位置：`go/poeapi`，module：`github.com/bbt-soft/poe-sdk/go`。
+### Go
 
 ```go
 import (
@@ -57,11 +80,7 @@ if err == nil && p.Status == poeapi.StatusConfirmed {
 // 沙盒：c.SimulatePayment(ctx, p.PayID)
 ```
 
-测试：`cd go && go test ./...`。
-
-## JavaScript SDK
-
-位置：`js/poe-api.mjs`（ES module，无第三方依赖，Node 18+ / 浏览器）。
+### JavaScript
 
 ```js
 import { PoeClient, PaymentStatus } from './js/poe-api.mjs';
@@ -74,11 +93,7 @@ if (paid.status === PaymentStatus.CONFIRMED) {
 }
 ```
 
-测试：`cd js && npm test`（Node 内置测试运行器）。
-
-## Java SDK
-
-位置：`java/`（Java 17+，零第三方依赖，仅服务端使用）。
+### Java
 
 ```java
 import io.poe.sdk.*;
@@ -91,11 +106,9 @@ if (paid.isConfirmed()) {
 }
 ```
 
-测试：参见 [`java/README.md`](java/README.md)（`javac`/`java` 运行 `SdkSmokeTest`，或 `mvn package`）；回调验签使用 `WebhookVerifier`。
+构建/测试说明及 `WebhookVerifier` 回调验签见 [`java/README.md`](java/README.md)。
 
-## Flutter SDK
-
-位置：`flutter/`（package `poe_sdk`），支持 create / get / finalize / simulate，并提供 `isIncluded`、`isFinalized`、`isTerminal` 状态辅助方法。
+### Flutter/Dart
 
 ```dart
 import 'package:poe_sdk/poe_pay_client.dart';
@@ -104,14 +117,42 @@ final client = PoePayClient(baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_te
 final p = await client.create(item: 'gold_sword', amount: '10.00', user: '12345-67');
 ```
 
-测试：`cd flutter && flutter pub get && flutter test`。UI 演示见 [`examples/flutter/`](examples/flutter/)。
+UI 演示：[`examples/flutter/`](examples/flutter/)。
 
-## 示例与 API 文档
+---
 
-- 示例总览：[`examples/README.md`](examples/README.md)
-- REST API 参考：[`docs/API.md`](docs/API.md)
+## 支付状态语义
+
+`pending → included → confirmed → finalized`
+
+- `pending`：订单已创建；
+- `included`：已观察到 L1 区块或 L2 Hub 账本记录；
+- `confirmed`：达到确认策略（L1 `POE_APP_API_CONFIRMATIONS` 默认 6；L2 Hub 观测按运营层确认），可触发回调；**不是协议 BFT 最终性**；
+- `finalized`：商户/API 在 `confirmed` 后显式结算完成（`POST /v1/app/pay/{id}/finalize`），不是协议层绝对不可逆；
+- `expired` / `failed`：失败态。
+
+`?wait=` 在 `pending`/`included` 时继续等待，直至进入终态或超时。
+
+---
+
+## 接入配置
+
+- **Base URL**：平台提供的 App API 地址（本地沙盒为 `http://127.0.0.1:8090`，安卓模拟器访问宿主机用 `http://10.0.2.2:8090`）；
+- **API key**：只保存在商户服务端，不要放进 Unity/Android/iOS/Cocos/Godot 等客户端包体；
+- 客户端只接收服务端创建的 `pay_id` / `pay_url` / `deeplink`。
 - 本地沙盒：`node sandbox/server.mjs`（默认 `http://127.0.0.1:8090`、`sk_test`），详见 [`sandbox/README.md`](sandbox/README.md)。
+
+---
+
+## 文档
+
+- 示例总览：**[examples/README.md](examples/README.md)**
+- REST API 参考：**[docs/API.md](docs/API.md)**
+- 本地 Mock 沙盒：**[sandbox/README.md](sandbox/README.md)**
+- English README：**[README.md](README.md)**
+
+---
 
 ## 许可证
 
-MIT，详见 [`LICENSE`](LICENSE)。
+MIT License — 详见 [LICENSE](LICENSE)。
