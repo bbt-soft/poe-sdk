@@ -16,6 +16,9 @@ WALLET_PHRASE='demo-seed' node sign.mjs 5a71dfdf954a5c5277b3f8a1456ae2ad7baa3260
 # 3) fetch L2 exit proof, verify sparse Merkle root, check L1 anchor window
 node proof-anchor.mjs
 
+# 4) one-command read-only end-to-end demo
+npm run demo
+
 # offline unit tests (signature + proof fixture)
 npm test
 ```

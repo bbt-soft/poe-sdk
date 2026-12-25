@@ -12,6 +12,7 @@
     "balance": "node balance.mjs",
     "sign": "node sign.mjs",
     "proof": "node proof-anchor.mjs",
+    "demo": "node demo.mjs",
     "test": "node --test test.mjs"
   },
   "dependencies": {
