@@ -10,7 +10,7 @@
 >
 > **架构定位**：本 API 是 **L2 栈的接入层组件**；热路径可走 **L2 Hub**，L1 用于入金/出金/代币上链。
 
-- **Base URL**：生产 `https://api.poenetwork.io/v1/app`；本地 `http://127.0.0.1:8090/v1/app`
+- **Base URL**：公共 TESTNET `https://poe.myhelp.vip/app-api/v1/app`；本地 `http://127.0.0.1:8090/v1/app`；主网 API 尚未上线
 - **鉴权**：`Authorization: Bearer <api_key>`；`app_id` 从 key 自动绑定，**无需在请求里传**
 - **格式**：JSON；金额为 PAR 十进制字符串（4 位小数），并附 `*_raw` 原始整数（1 PAR = 10000）
 
@@ -19,7 +19,7 @@
 ```bash
 # 1) 创建支付 —— 把返回的 pay_url 做成“购买”链接/二维码
 POST /pay   {"item":"gold_sword","amount":10,"metadata":{"sku":"gs1"}}
-        ->  {"pay_id":"pay_x","pay_url":"https://pay.poenetwork.io/pay/pay_x","status":"pending"}
+        ->  {"pay_id":"pay_x","pay_url":"https://poe.myhelp.vip/pay/pay_x","status":"pending"}
 
 # 2) 等结果 —— 长轮询到终态后按 metadata 发放道具
 GET /pay/pay_x?wait=30s
@@ -83,7 +83,7 @@ GET /pay/pay_x?wait=30s
   "status": "pending",
   "settle": "l2",
   "payee": 100,
-  "pay_url": "https://pay.poenetwork.io/pay/pay_3f6c...",
+  "pay_url": "https://poe.myhelp.vip/pay/pay_3f6c...",
   "deeplink": "poe://pay/pay_3f6c...",
   "metadata": { "sku": "gs1", "server": "s3" },
   "expires_at": "2026-10-16T12:00:00Z"
@@ -128,7 +128,7 @@ GET /pay/pay_x?wait=30s
 ```json
 GET /v1/checkout/pay_x?wait=20s
 -> {"pay_id":"pay_x","merchant":"my_game","item":"gold_sword","amount":"10.0000","currency":"PAR",
-    "status":"confirmed","payee":100,"pay_url":"https://pay.poenetwork.io/pay/pay_x",
+    "status":"confirmed","payee":100,"pay_url":"https://poe.myhelp.vip/pay/pay_x",
     "deeplink":"poe://pay/pay_x","settle":"l2","expires_at":"..."}
 ```
 

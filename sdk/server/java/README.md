@@ -21,7 +21,7 @@ input.put("item", "gold_sword");
 input.put("amount", "10.00");
 input.put("user", "12345-67");
 
-PoeClient client = new PoeClient("https://api.poenetwork.io", System.getenv("POE_API_KEY"));
+PoeClient client = new PoeClient("https://poe.myhelp.vip/app-api", System.getenv("POE_API_KEY"));
 Payment created = client.createPayment(input);
 Payment paid = client.getPayment(created.getPayId(), "30s");
 if (paid.getStatusEnum() == PaymentStatus.CONFIRMED) {

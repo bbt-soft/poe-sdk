@@ -51,7 +51,7 @@ node sandbox/server.mjs
 - Keep server and client SDK roles explicit: Go/JS/Java are server-side merchant SDKs; Flutter/Dart is the client-side SDK.
 - Keep SDKs dependency-light: Go/JS/Java have no third-party dependencies; Flutter depends only on `http` (examples may use `url_launcher`).
 - Preserve existing JSON field names and payment status strings: `pending`, `included`, `confirmed`, `finalized`, `expired`, `failed`.
-- Keep API base URL roots consistent: `https://api.poenetwork.io` for SDK `baseUrl`; `https://api.poenetwork.io/v1/app` for REST API docs.
+- Keep API base URL roots consistent: `https://poe.myhelp.vip/app-api` for SDK `baseUrl`; `https://poe.myhelp.vip/app-api/v1/app` for REST API docs.
 - Do not commit build artifacts: `.dart_tool/`, `build/`, `node_modules/`, `target/`, Java `build/`, or library `pubspec.lock`.
 
 ## Security Rules

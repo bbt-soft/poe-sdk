@@ -72,7 +72,7 @@ import (
     "github.com/bbt-soft/poe-sdk/sdk/server/go/poeapi"
 )
 
-c := poeapi.New("https://api.poenetwork.io", "sk_test")
+c := poeapi.New("https://poe.myhelp.vip/app-api", "sk_test")
 p, err := c.CreatePayment(ctx, poeapi.CreatePaymentRequest{
     Item: "gold_sword", Amount: "10.00", User: "12345-67",
 })
@@ -88,7 +88,7 @@ if err == nil && p.Status == poeapi.StatusConfirmed {
 ```js
 import { PoeClient, PaymentStatus } from './sdk/server/js/poe-api.mjs';
 
-const client = new PoeClient({ baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_test' });
+const client = new PoeClient({ baseUrl: 'https://poe.myhelp.vip/app-api', apiKey: 'sk_test' });
 const p = await client.createPayment({ item: 'gold_sword', amount: '10.00', user: '12345-67' });
 const paid = await client.getPayment(p.pay_id, { wait: '30s' });
 if (paid.status === PaymentStatus.CONFIRMED) {
@@ -101,7 +101,7 @@ if (paid.status === PaymentStatus.CONFIRMED) {
 ```java
 import io.poe.sdk.*;
 
-PoeClient client = new PoeClient("https://api.poenetwork.io", System.getenv("POE_API_KEY"));
+PoeClient client = new PoeClient("https://poe.myhelp.vip/app-api", System.getenv("POE_API_KEY"));
 Payment created = client.createPayment(java.util.Map.of("item", "gold_sword", "amount", "10.00"));
 Payment paid = client.getPayment(created.getPayId(), "30s");
 if (paid.isConfirmed()) {
@@ -116,7 +116,7 @@ See [`sdk/server/java/README.md`](sdk/server/java/README.md) for build/test inst
 ```dart
 import 'package:poe_sdk/poe_pay_client.dart';
 
-final client = PoePayClient(baseUrl: 'https://api.poenetwork.io', apiKey: 'sk_test');
+final client = PoePayClient(baseUrl: 'https://poe.myhelp.vip/app-api', apiKey: 'sk_test');
 final p = await client.create(item: 'gold_sword', amount: '10.00', user: '12345-67');
 ```
 

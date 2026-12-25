@@ -10,7 +10,7 @@ REST integration reference for **all third-party software** (games, social apps,
 >
 > **Architecture**: this API is the **access layer of the L2 stack**; the hot path can use **L2 Hub**, while L1 handles deposits/withdrawals/token anchoring.
 
-- **Base URL**: production `https://api.poenetwork.io/v1/app`; local `http://127.0.0.1:8090/v1/app`
+- **Base URL**: public TESTNET `https://poe.myhelp.vip/app-api/v1/app`; local `http://127.0.0.1:8090/v1/app`; mainnet API not launched
 - **Authentication**: `Authorization: Bearer <api_key>`; `app_id` is bound to the key automatically, **no need to pass it in requests**
 - **Format**: JSON; amounts are PAR decimal strings (4 decimal places) with `*_raw` integer fields (1 PAR = 10000)
 
@@ -19,7 +19,7 @@ REST integration reference for **all third-party software** (games, social apps,
 ```bash
 # 1) Create payment — turn the returned pay_url into a "buy" link/QR code
 POST /pay   {"item":"gold_sword","amount":10,"metadata":{"sku":"gs1"}}
-        ->  {"pay_id":"pay_x","pay_url":"https://pay.poenetwork.io/pay/pay_x","status":"pending"}
+        ->  {"pay_id":"pay_x","pay_url":"https://poe.myhelp.vip/pay/pay_x","status":"pending"}
 
 # 2) Wait for result — long-poll to a terminal state, then deliver items using metadata
 GET /pay/pay_x?wait=30s
@@ -83,7 +83,7 @@ GET /pay/pay_x?wait=30s
   "status": "pending",
   "settle": "l2",
   "payee": 100,
-  "pay_url": "https://pay.poenetwork.io/pay/pay_3f6c...",
+  "pay_url": "https://poe.myhelp.vip/pay/pay_3f6c...",
   "deeplink": "poe://pay/pay_3f6c...",
   "metadata": { "sku": "gs1", "server": "s3" },
   "expires_at": "2026-10-16T12:00:00Z"
@@ -128,7 +128,7 @@ Used by the platform-hosted checkout page, **no authentication**: `pay_id` is th
 ```json
 GET /v1/checkout/pay_x?wait=20s
 -> {"pay_id":"pay_x","merchant":"my_game","item":"gold_sword","amount":"10.0000","currency":"PAR",
-    "status":"confirmed","payee":100,"pay_url":"https://pay.poenetwork.io/pay/pay_x",
+    "status":"confirmed","payee":100,"pay_url":"https://poe.myhelp.vip/pay/pay_x",
     "deeplink":"poe://pay/pay_x","settle":"l2","expires_at":"..."}
 ```
 

@@ -40,7 +40,7 @@ Repository: https://github.com/bbt-soft/poe-sdk
 ## Quick Commands
 
 - Start local mock sandbox: `node sandbox/server.mjs` (defaults to `http://127.0.0.1:8090`, API key `sk_test`, app_id `my_game`)
-- Production API origin: `https://api.poenetwork.io` (SDKs append `/v1/app/...`)
+- Public TESTNET API origin: `https://poe.myhelp.vip/app-api` (mainnet API not launched) (SDKs append `/v1/app/...`)
 - Payment status flow: `pending -> included -> confirmed -> finalized` (plus `expired` / `failed`)
 
 ## Key Constraints for AI Agents
